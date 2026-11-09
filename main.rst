@@ -2709,7 +2709,7 @@ Observation data endpoints
 
 -  **Nested access**: Drill down from sampling point → sample → observation
 -  **Bulk access**: Query parameters for filtering (e.g. ``/data/observation?pointNotation={id}``)
--  **Pagination**: All endpoints paginated using IANA link relations; in-memory formats (JSON-LD, GeoJSON) have lower max limits
+-  **Pagination**: All collection endpoints paginated using IANA link relations; in-memory formats (JSON-LD, GeoJSON) have lower max limits
    than streaming formats (CSV, JSON-Lines)
 
 Uniquely identifying sites, sample/samplings, and observations
@@ -2851,6 +2851,10 @@ Pagination (IANA link relations)
 
 We use `IANA link relations <https://www.w3.org/ns/iana/link-relations/relation>`__ (``first``, ``prev``, ``next``,
 ``last``) to support pagination in our RESTful API endpoints.
+
+Only collection endpoints are paginated. An endpoint for an individual resource, such as
+``/{dataset}/{ClassName}/{instance}``, must return the resource itself as the top-level object, not a page with a single
+``item``.
 
 Paginated JSON-LD responses must include these relations in the response body. All other formats (GeoJSON, CSV,
 JSON-Lines) must not include them in the body, and rely on the HTTP ``Link`` header as defined in
