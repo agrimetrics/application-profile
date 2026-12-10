@@ -4,8 +4,8 @@ DSP Application Profile
 :Author: Andrew Fergusson <andrew.fergusson@telespazio.com>, Pritam Bhudia <pritam.bhudia@telespazio.com>, Avery Vigolo <avery.vigolo@telespazio.com>
 :Created: $Date: 2026-02-25 $
 :Published: $Date: 2026-05-07 $
-:Modified: $Date: 2026-08-11 $
-:Version: $Revision: 0.9.2 $
+:Modified: $Date: 2026-12-10 $
+:Version: $Revision: 0.9.3 $
 
 .. contents:: Table of contents
 
@@ -2884,7 +2884,7 @@ Context:
        "void": "http://rdfs.org/ns/void#",
        "id": "@id",
        "label": "rdfs:label",
-       "entities": "void:entities",
+       "numberOfItems": "defra-core:numberOfItems",
        "collection": { "@id": "iana:collection", "@type": "@id" },
        "first": { "@id": "iana:first", "@type": "@id" },
        "prev": { "@id": "iana:prev", "@type": "@id" },
@@ -2901,9 +2901,10 @@ JSON-LD representation of the second page of a collection of samples:
    {
      "@context": "https://example.org/context.json-ld",
      "id": "https://example.org/samples?skip=2&limit=2",
+     "numberOfItems":2,
      "collection": {
        "id": "https://example.org/samples",
-       "entities": 10
+       "numberOfItems": 10
      },
      "first": "https://example.org/samples?skip=0&limit=2",
      "prev": "https://example.org/samples?skip=0&limit=2",
