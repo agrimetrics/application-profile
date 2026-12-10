@@ -4,8 +4,8 @@ DSP Application Profile
 :Author: Andrew Fergusson <andrew.fergusson@telespazio.com>, Pritam Bhudia <pritam.bhudia@telespazio.com>, Avery Vigolo <avery.vigolo@telespazio.com>
 :Created: $Date: 2026-02-25 $
 :Published: $Date: 2026-05-07 $
-:Modified: $Date: 2026-08-11 $
-:Version: $Revision: 0.9.2 $
+:Modified: $Date: 2026-12-10 $
+:Version: $Revision: 0.9.3 $
 
 .. contents:: Table of contents
 
