@@ -4,7 +4,7 @@ DSP Application Profile
 :Author: Andrew Fergusson <andrew.fergusson@telespazio.com>, Pritam Bhudia <pritam.bhudia@telespazio.com>, Avery Vigolo <avery.vigolo@telespazio.com>
 :Created: $Date: 2026-02-25 $
 :Published: $Date: 2026-05-07 $
-:Modified: $Date: 2026-12-10 $
+:Modified: $Date: 2026-12-15 $
 :Version: $Revision: 0.9.3 $
 
 .. contents:: Table of contents
@@ -306,10 +306,6 @@ Namespaces
    * - ``unit:``
      - `<http://qudt.org/vocab/unit/>`__
      - `qudt.org <https://qudt.org/>`__
-
-   * - ``void:``
-     - `<http://rdfs.org/ns/void#>`__
-     - `Describing Linked Datasets with the VoID Vocabulary <https://www.w3.org/TR/void/>`__
 
    * - ``xsd:``
      - `<http://www.w3.org/2001/XMLSchema#>`__
@@ -2864,10 +2860,8 @@ In JSON-LD, each page links to its parent collection with ``collection`` and lis
 defined in `RFC 6573 <https://www.rfc-editor.org/rfc/rfc6573>`__. ``prev`` must be omitted on the first page and
 ``next`` must be omitted on the last page, rather than set to ``null``.
 
-The total number of items in the collection must be given with ``void:entities`` on the collection, not on the page.
-In JSON-LD, ``collection`` is therefore an embedded object with its own ``id`` and ``entities``. ``void:entities`` must
-not be stated on the page itself: the number of items on a page is the length of ``item``, and stating
-``void:entities`` on the page would imply that the page is a ``void:Dataset``. The count reflects the collection when
+The total number of items either on a page or in a collection must be given with ``defra-core:numberOfItems``.
+In JSON-LD, ``collection`` is therefore an embedded object with its own ``id`` and ``numberOfItems``. The count reflects the collection when
 the response was generated, and may change between requests.
 
 Pagination worked example
@@ -2881,7 +2875,7 @@ Context:
      "@context": {
        "iana": "http://www.w3.org/ns/iana/link-relations/relation#",
        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-       "void": "http://rdfs.org/ns/void#",
+       "defra-core": "http://environment.data.gov.uk/ontology/core/",
        "id": "@id",
        "label": "rdfs:label",
        "numberOfItems": "defra-core:numberOfItems",
