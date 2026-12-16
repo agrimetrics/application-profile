@@ -2895,7 +2895,7 @@ JSON-LD representation of the second page of a collection of samples:
    {
      "@context": "https://example.org/context.json-ld",
      "id": "https://example.org/samples?skip=2&limit=2",
-     "numberOfItems":2,
+     "numberOfItems": 2,
      "collection": {
        "id": "https://example.org/samples",
        "numberOfItems": 10
